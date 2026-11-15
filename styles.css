@@ -76,6 +76,57 @@ text-align: center;
 }
 
 /*FIN DE LOGO*/
+
+/*carrusel*/
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 0;
+    box-sizing: border-box;
+    background-color: none;
+    overflow: visible;
+}
+.class-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.cardList {
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.card-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.card-item .card-image {
+  user-select: none;
+  display: block;
+  margin: 0 auto;
+
+  padding: 5px;
+  box-sizing: border-box;
+  
+  width: 100%;
+  max-width: 420px;
+  height: 400px;
+  object-fit: contain;
+
+  background-color: #f3fbe9;
+  border-radius: 20px;
+}
+.class-wrapper .swiper-button-prev,
+.class-wrapper .swiper-button-next {
+    color: #00529b;
+}
+
 #main_bar{
     background-color: rgb(159, 232, 159);
     display: flex;
@@ -586,4 +637,13 @@ object-fit: cover;
     font-size: 27px;
   }
 }
-
+    .container{
+      align-items: center;
+    }
+    .class-wrapper {
+        max-width: 80%;
+    }
+    .card-item .card-image {
+        max-width: 90%;
+        height: 380px;
+    }

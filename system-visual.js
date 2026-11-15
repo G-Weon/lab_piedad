@@ -13,6 +13,17 @@ const botonEspecialidadColpo = document.getElementById("botonColpo");
 const botonEspecialidadEspi = document.getElementById("botonEspi");
 const botonEspecialidadEndoCol = document.getElementById("botonEndoCol");
 const botonEspecialidadZombi = document.getElementById("botonZombi");
+/*const botonWhats = ('')*/
+
+//Control de main_bar 
+const cabecera = document.getElementById('logf');
+function ajustarMargen() {
+  document.documentElement.style.setProperty('--alto-cabecera', cabecera.offsetHeight + 'px');
+}
+ajustarMargen();
+window.addEventListener('resize', ajustarMargen);
+window.addEventListener('load', ajustarMargen);
+
 
 //Catalago
 
@@ -105,11 +116,75 @@ botonCerrar.addEventListener("click", () => {
 });
 //experimental (investigar que es esto)
 
-//Control de main_bar 
-const cabecera = document.getElementById('logf');
-function ajustarMargen() {
-  document.documentElement.style.setProperty('--alto-cabecera', cabecera.offsetHeight + 'px');
+
+//Configuración del carrusel
+
+if (typeof Swiper !== "undefined") {
+
+    // Inicializamos Swiper sobre el contenedor principal
+    const carrusel = new Swiper(".class-wrapper", {
+
+        // MODIFICACIÓN: orientación horizontal
+        direction: "horizontal",
+
+        // Permite regresar a la primera promoción
+        // después de llegar a la última
+        loop: true,
+
+        centeredSlides:true,
+
+        // Cantidad de diapositivas visibles
+    
+    // MODIFICACIÓN: configuración adaptable
+breakpoints: {
+
+    // Celulares pequeños
+    0: {
+        slidesPerView: 1.1,
+        spaceBetween: 10,
+    },
+
+    // Celulares grandes y tablets pequeñas
+    480: {
+        slidesPerView: 1.2,
+        spaceBetween: 15,
+    },
+
+    // Tablets
+    768: {
+        slidesPerView: 1.3,
+        spaceBetween: 20,
+    },
+
+    // Computadoras
+    1024: {
+        slidesPerView: 1.3,
+        spaceBetween: 20,
+    }
+
+},
+
+        spaceBetween: 16,
+
+        autoplay: {
+            delay: 2000, // Espera 3 segundos
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+        },
+
+        // Paginación mediante puntos
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+
+        // Botones para avanzar y retroceder
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+
+    });
+} else {
+    console.error("Swiper no está disponible.");
 }
-ajustarMargen();
-window.addEventListener('resize', ajustarMargen);
-window.addEventListener('load', ajustarMargen);
