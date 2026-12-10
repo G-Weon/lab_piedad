@@ -28,11 +28,13 @@ function crearMapa(idContenedor, opciones = {}) {
 
     const ubicacion = [tienda.lat, tienda.lng];
 
-    const mapa = L.map(contenedor).setView(ubicacion, 16);
+    const mapa = L.map(contenedor, {
+        tap: false 
+    }).setView(ubicacion, 16);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
     }).addTo(mapa);
 
     const marcador = L.marker(ubicacion, {
@@ -41,23 +43,27 @@ function crearMapa(idContenedor, opciones = {}) {
     }).addTo(mapa);
 
     marcador.bindPopup(contenido, {
-    maxWidth: opciones.anchoPopup || (esMovil ? 210 : 280),
+        maxWidth: opciones.anchoPopup || (esMovil ? 210 : 280),
         closeOnClick: !opciones.fijarPopup,
         autoClose: !opciones.fijarPopup
     });
 
-    // Si el popup está fijo, tocar el marcador lo vuelve a abrir en vez de cerrarlo
-    if (opciones.fijarPopup) {
-        marcador.off("click");
-        marcador.on("click", () => marcador.openPopup());
-    }
+    marcador.on("click", () => {
+        marcador.openPopup();
+    });
 
     if (opciones.abrirPopup) {
         marcador.openPopup();
     }
+    setTimeout(() => {
+        mapa.invalidateSize();
+        if (opciones.abrirPopup) {
+            marcador.openPopup();
+        }
+    }, 350);
 }
 
-crearMapa("mapa", { abrirPopup: !esMovil });
+crearMapa("mapa", { abrirPopup: true });
 
 
 //Para footer

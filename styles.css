@@ -932,8 +932,7 @@ object-fit: cover;
   .contacto-contenedor .horario {
     font-size: 27px;
   }
-}
-    .container{
+      .container{
       align-items: center;
     }
     .class-wrapper {
@@ -953,3 +952,4 @@ object-fit: cover;
     margin: 0 0 20px 0;
     box-sizing: border-box;
   }
+}
