@@ -5,14 +5,13 @@ const contenedorDescripcion = document.getElementById("modal-description");
 const botonCerrar = document.getElementById("modal-close");
 const botonEspecialidad = document.getElementById("botonUltra");
 const botonEspecialidadRX= document.getElementById("botonRX");
-const botonEspecialidadEC= document.getElementById("botonEC");
-const botonEspecialidadEL = document.getElementById("botonEL");
-const botonEspecialidadPP= document.getElementById("botonPP");
-const botonEspecialidadDen = document.getElementById("botonDen");
-const botonEspecialidadColpo = document.getElementById("botonColpo");
-const botonEspecialidadEspi = document.getElementById("botonEspi");
-const botonEspecialidadEndoCol = document.getElementById("botonEndoCol");
-const botonEspecialidadZombi = document.getElementById("botonZombi");
+const botonEspecialidadBG= document.getElementById("botonBG");
+const botonEspecialidadQC = document.getElementById("botonQC");
+const botonEspecialidadINM= document.getElementById("botonINM");
+const botonEspecialidadPST = document.getElementById("botonPST");
+const botonEspecialidadPF = document.getElementById("botonPF");
+const botonEspecialidadPR = document.getElementById("botonPR");
+const botonEspecialidadTX = document.getElementById("botonTX");
 /*const botonWhats = ('')*/
 
 //Control de main_bar 
@@ -43,7 +42,7 @@ const especialidades = {
             {nombre:"Apéndice", imagen: "imagen/estdImagen/ultrasonidoapendice.jpg"},
             {nombre:"Vesical pre y postmiccional", imagen: "imagen/estdImagen/Vesicalpreypostmiccional.jpg"},
             {nombre:"Pélvico (útero y ovarios)", imagen: "imagen/estdImagen/pelvico.jpg"},
-            {nombre:"Prostático (Vesicoprostático con medición de orina residual)", imagen: "imagen/estdImagen/ultrasonido-prostatico.jpg"},
+            {nombre:"Prostático", imagen: "imagen/estdImagen/ultrasonido-prostatico.jpg"},
             {nombre:"Abdomen superior", imagen: "imagen/estdImagen/ultrasonidoAbdomensuperior.jpg"},
             {nombre:"Abdomen inferior", imagen: "imagen/estdImagen/abdomen_inferior.jpg"},
             {nombre:"Abdomen completo", imagen: "imagen/estdImagen/ultrasonido-abdominal-completo.jpg"},
@@ -53,123 +52,137 @@ const especialidades = {
     rayosX:{
         nombre: "Rayos X",
         estudios:[
-            /*
-            "Cráneo", 
-            "Senos para nasales",
-            "Perfilograma",
-            "Columna cervical",
-            "Columna dorsal",
-            "Columna lumbar",
-            "Sacrococcígea",
-            "Tele de tórax", 
-            "Tórax óseo", 
-            "Brazo",
-            "Antebrazo",
-            "Codo",
-            "Mano",
-            "Muñeca", 
-            "Pelvis",
-            "Cadera",
-            "Rodilla",
-            "Tobillo",
-            "Pie",
-            "Radiometría de miembros pélvicos",
-            "Histerosalpingografia",
-            */
-           
-            {nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Cráneo", imagen: "imagen/rx/rxhead.jpg"},
+            {nombre: "Senos para nasales", imagen: "imagen/rx/nariz.jpg"},
+            {nombre: "Perfilograma", imagen: "imagen/rx/perfil.jpeg"},
+            {nombre: "Columna cervical", imagen: "imagen/rx/cervical.jpg"},
+            {nombre: "Columna dorsal", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Columna lumbar", imagen: "imagen/rx/lumbar.jpg"},
+            {nombre: "Sacrococcígea", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Tele de tórax", imagen: "imagen/rx/tele.jpeg"},
+            {nombre: "Tórax óseo", imagen: "imagen/rx/pecho.png"},
+            {nombre: "Brazo", imagen: "imagen/rx/brazo.jpg"},
+            {nombre: "Antebrazo", imagen: "imagen/rx/antebrazo.jpg"},
+            {nombre: "Codo", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Mano", imagen: "imagen/rx/mano.jpg"},
+            {nombre: "Muñeca", imagen: "imagen/rx/muñeca.webp"},
+            {nombre: "Pelvis", imagen: "imagen/rx/pelvis.jpg"},
+            {nombre: "Cadera", imagen: "imagen/rx/cadera.jpg"},
+            {nombre: "Rodilla", imagen: "imagen/rx/rodilla.jpg"},
+            {nombre: "Tobillo", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Pie", imagen: "imagen/rx/tobillo.jpg"},
+            {nombre: "Radiometría de miembros pélvicos", imagen: "imagen/rx/radio.jpg"},
         ]
     },
-    electro: {
-        nombre: "Electrocardiograma",
+    BG: {
+        nombre: "Bacteriologia",
         estudios:[
-            {nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre:"Urocultivo", imagen: "imagen/bg/orina.jpg"},
+            {nombre:"Cultivo faríngeo", imagen: "imagen/bg/garganta.jpg"},
+            {nombre:"Coprocultivo", imagen: "imagen/bg/copro.jpg"},
+            {nombre:"Cultivo vaginal", imagen: "imagen/bg/vaginal.jpg"},
+            {nombre:"Espermocultivo", imagen: "imagen/bg/esperma.jpg"},
         ]
     },
-        estLab:{
-        nombre: "Estudios de laboratorio",
+        QC:{
+        nombre: "Química clínica",
     estudios:[
-            {nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Química sanguínea 3 elementos", imagen: "imagen/qclin/3.jpg"},
+            {nombre: "Química sanguínea 6 elementos", imagen: "imagen/qclin/6.jpg"},
+            {nombre: "Química sanguínea 12 elementos", imagen: "imagen/qclin/12.jpg"},
+            {nombre: "Química sanguínea 24 elementos", imagen: "imagen/qclin/35.jpg"},
+            {nombre: "Química sanguínea 28 elementos", imagen: "imagen/qclin/35.jpg"},
+            {nombre: "Química sanguínea 35 elementos", imagen: "imagen/qclin/35.jpg"},
         ]
     },
-     papa:{
-        nombre: "Papanicolaou",
+     INM:{
+        nombre: "Inmunología",
         estudios:[
-            {nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Grupo sanguíneo y Rh", imagen: "imagen/inm/grupo.png"},
+            {nombre: "VDRL", imagen: "imagen/inm/vdrl.jpg"},
+            {nombre: "VIH", imagen: "imagen/inm/vih.jpg"},
+            {nombre: "Anticuerpos antihepatitis", imagen: "imagen/inm/anti.jpg"},
+            {nombre: "Reacciones febriles", imagen: "imagen/inm/bacterias.jpg"},
+            {nombre: "Prueba de embarazo", imagen: "imagen/inm/pemba.jpg"},
+            {nombre: "Factor reumatoide", imagen: "imagen/inm/reuma.jpg"},
         ]
     },
-        den:{
-        nombre: "Densitometría",
+        PST:{
+        nombre: "Parasitología",
         estudios:[
-            {nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},{nombre:"Tejidos blandos", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Coproparasitoscópico (CPS 3)", imagen: "imagen/bg/copro.jpg"},
+            {nombre: "Coprológico", imagen: "imagen/bg/copro.jpg"},
+            {nombre: "Sangre oculta en heces", imagen: "imagen/inm/grupo.png"},
+            {nombre: "Uroanálisis", imagen: "imagen/bg/orina.jpg"},
         ]
     },
-        colpo:{
-        nombre: "Colposcopia",
+        PF:{
+        nombre: "Perfiles",
         estudios:[
-                        {nombre:"Cuello", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Preoperatorio", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Diabético", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Ginecológico hormonal", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Tiroideo", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Hepático", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Transmisión sexual (ETS)", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Escolar", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Prenatal", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Renal", imagen: "imagen/estdImagen/prueba1.webp"},
         ]
     },
-        espi:{
-        nombre: "Espirometría",
+        PR:{
+        nombre: "Pruebas Rápidas",
         estudios:[
-                        {nombre:"Tiroides", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Embarazo", imagen: "imagen/inm/pemba.jpg"},
+            {nombre: "VIH", imagen: "imagen/inm/vih.jpg"},
+            {nombre: "COVID", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Influenza", imagen: "imagen/inm/bacterias.jpg"},        
         ]
     },
-        endo:{
-        nombre: "Endoscopia/Colonoscopia",
+        TX:{
+        nombre: "Toxicología",
         estudios:[
-                        {nombre:"Mamario", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Cannabinoides", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Cocaína", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Metanfetaminas", imagen: "imagen/estdImagen/prueba1.webp"},        
         ]
     },
-        zombi:{
-        nombre: "PCR COVID-19",
-        estudios:[
-                        {nombre:"Hígado y vesícula biliar", imagen: "imagen/estdImagen/prueba1.webp"},
-        ]
-    }
 }
 const especialidadesExtra = {
     ultrasonido: {
         nombre: "Ultrasonido Especial",
         estudiosExtra: [
             {nombre: "Transfontanelar", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Doppler carotídeo y vertebral", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Doppler arterial de miembro superior", imagen: "imagen/estdImagen/prueba1.webp"},
+            {nombre: "Doppler carotídeo y vertebral", imagen: "imagen/ultraExtra/DOPCAR.jpg"},
+            {nombre: "Doppler arterial de miembro superior", imagen: "imagen/ultraExtra/dopplerart.jpeg"},
             {nombre: "Doppler venoso de miembro superior", imagen: "imagen/estdImagen/prueba1.webp"},
             {nombre: "Doppler arterial de miembro inferior", imagen: "imagen/estdImagen/prueba1.webp"},
             {nombre: "Doppler venoso de miembro inferior", imagen: "imagen/estdImagen/prueba1.webp"},
             {nombre: "Doppler hepático", imagen: "imagen/estdImagen/prueba1.webp"},
             {nombre: "Doppler esplénico", imagen: "imagen/estdImagen/prueba1.webp"},
             {nombre: "Doppler renal", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Musculoesquelético (hombro, rodilla, tobillo, mano, muñeca, glúteo, muslo...)", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Obstétrico 4D", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Obstétrico con marcadores cromosómicos", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Obstétrico estructural", imagen: "imagen/estdImagen/prueba1.webp"},
-            {nombre: "Obstétrico del 1er trimestre (11-13 sdg)", imagen: "imagen/estdImagen/prueba1.webp"},
-        ]
-    },
+            {nombre: "Musculoesquelético", imagen: "imagen/ultraExtra/musculoesq.jpg"},
+            {nombre: "Obstétrico 4D", imagen: "imagen/ultraExtra/obs4d.jpg"},
+            {nombre: "Obstétrico con marcadores cromosómicos", imagen: "imagen/ultraExtra/fetalcromo.jpg"},
+            {nombre: "Obstétrico estructural", imagen: "imagen/ultraExtra/obsestruc.jpg"},
+            {nombre: "Obstétrico del 1er trimestre (11-13 sdg)", imagen: "imagen/ultraExtra/ultrafet1.jpg"},
+        ]},
+    rayosX:{
+        nombre: "RX con Contrastre",
+        estudiosExtra:[
+            {nombre: "Histerosalpingografia", imagen: "imagen/rx/histero.png"},   
+        ]},
+
 }
+
+const TELEFONO_LAB = "5513582029";
+
+function enviarWhatsApp(textoMensaje) {
+    const mensajeCodificado = encodeURIComponent(textoMensaje);
+    const url = `https://wa.me/${TELEFONO_LAB}?text=${mensajeCodificado}`;
+    window.open(url, "_blank");
+}
+
 function abrirModal(clave) {
     const info = especialidades[clave];
     titulo.textContent = info.nombre;
@@ -181,6 +194,11 @@ function abrirModal(clave) {
     info.estudios.forEach(element => {
         const li = document.createElement("li");
         li.classList.add("items-estudios");
+
+        li.addEventListener("click", () => {
+        enviarWhatsApp(`Hola, quiero más información sobre ${element.nombre}`);
+        modal.close();
+        });
 
         const img = document.createElement("img");
         img.src = element.imagen;
@@ -214,6 +232,11 @@ function abrirModal(clave) {
             const li = document.createElement("li");
             li.classList.add("items-estudios");
 
+            li.addEventListener("click", () => {
+                enviarWhatsApp(`Hola, quiero más información sobre ${element.nombre}`);
+                modal.close();
+            });
+
             const img = document.createElement("img");
             img.src = element.imagen;
             img.alt = element.nombre;
@@ -239,34 +262,31 @@ botonEspecialidad.addEventListener("click", () => {
 botonEspecialidadRX.addEventListener("click", () => {
     abrirModal("rayosX");
 });
-botonEspecialidadEC.addEventListener("click", () => {
-    abrirModal("electro");
+botonEspecialidadBG.addEventListener("click", () => {
+    abrirModal("BG");
 });
-botonEspecialidadEL.addEventListener("click", () => {
-    abrirModal("estLab");
+botonEspecialidadQC.addEventListener("click", () => {
+    abrirModal("QC");
 });
-botonEspecialidadPP.addEventListener("click", () => {
-    abrirModal("papa");
-});
-
-botonEspecialidadDen.addEventListener("click", () => {
-    abrirModal("den");
+botonEspecialidadINM.addEventListener("click", () => {
+    abrirModal("INM");
 });
 
-botonEspecialidadColpo.addEventListener("click", () => {
-    abrirModal("colpo");
-});
-botonEspecialidadEspi.addEventListener("click", () => {
-    abrirModal("espi");
+botonEspecialidadPST.addEventListener("click", () => {
+    abrirModal("PST");
 });
 
-botonEspecialidadEndoCol.addEventListener("click", () => {
-    abrirModal("endo");
+botonEspecialidadPF.addEventListener("click", () => {
+    abrirModal("PF");
+});
+botonEspecialidadPR.addEventListener("click", () => {
+    abrirModal("PR");
 });
 
-botonEspecialidadZombi.addEventListener("click", () => {
-    abrirModal("zombi");
+botonEspecialidadTX.addEventListener("click", () => {
+    abrirModal("TX");
 });
+
 // Cerrar el modal
 botonCerrar.addEventListener("click", () => {
     modal.close();

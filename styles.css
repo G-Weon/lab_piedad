@@ -138,7 +138,38 @@ text-align: center;
     filter: blur(0px) brightness(1); /* Se quita el blur por completo */
     transform: scale(1.03);
 }
+/*      */
 
+
+/** Prueba modal whats/
+
+/* Etiqueta oculta por defecto */
+.items-estudios::after {
+    content: "Cotizar por WhatsApp";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 215, 87, 0.92); /* Verde WhatsApp */
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 0;
+    text-align: center;
+    z-index: 2;
+    
+    /* Oculto abajo y aparece al pasar el cursor */
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+}
+
+/* Muestra la etiqueta al pasar el mouse o tocar en móvil */
+.items-estudios:hover::after,
+.items-estudios:active::after {
+    transform: translateY(0);
+}
+/*         */
 
 /*carrusel*/
 .container {
@@ -433,6 +464,11 @@ h3.subtitulo-estudios{
   display: flex;
   padding: 17px 0 0;
   justify-content: space-between;
+
+  #box-botton p {
+    font-size: 14px;
+    text-align: right;
+}
 }
 /*Titutlos h2*/
 .text-main{
