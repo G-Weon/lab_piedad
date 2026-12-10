@@ -180,8 +180,7 @@ const TELEFONO_LAB = "5513582029";
 function enviarWhatsApp(textoMensaje) {
     const mensajeCodificado = encodeURIComponent(textoMensaje);
     const url = `https://wa.me/${TELEFONO_LAB}?text=${mensajeCodificado}`;
-    window.open(url, "_blank");
-}
+    window.location.href = url; }
 
 function abrirModal(clave) {
     const info = especialidades[clave];
