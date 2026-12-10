@@ -842,7 +842,7 @@ object-fit: cover;
   /* Lema de texto presetancion */
   .text-main .textoinfo, #lemainfo {
     padding: 0.5rem 0;
-    font-size: 15px !important;
+    font-size: 18px !important;
   }
 
   /* Botones de especialidades */
