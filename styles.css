@@ -77,6 +77,69 @@ text-align: center;
 
 /*FIN DE LOGO*/
 
+
+/*PRUEBA*/
+
+.linea-divisoria {
+    width: 100%;
+    height: 1px;
+    background-color: #ccc; /* Color de la línea */
+    margin: 20px 0;         /* Espacio arriba y abajo */
+}
+
+
+.items-estudios {
+    list-style: none;
+    border-radius: 15px;
+    background-color: #A5D6A7;
+    width: 169px;
+    height: 92px;
+    padding: 8px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+}
+
+/* Imagen visible desde el inicio, pero borrosa y un poco oscura para leer el texto */
+.items-estudios img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    filter: blur(5px) brightness(0.75); /* Desenfoque inicial */
+    transform: scale(1.1); /* Evita bordes blancos que deja el blur */
+    transition: filter 0.35s ease, transform 0.35s ease;
+    z-index: 0;
+}
+
+/* Texto centrado por encima */
+.items-estudios span {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.3s ease;
+}
+
+/* Al pasar el mouse (:hover) o presionar en celular/clic (:active) */
+.items-estudios:hover img,
+.items-estudios:active img {
+    filter: blur(0px) brightness(1); /* Se quita el blur por completo */
+    transform: scale(1.03);
+}
+
+
 /*carrusel*/
 .container {
     display: flex;
@@ -234,13 +297,13 @@ text-align: center;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     font-size: 20px;
-    padding: 0 1rem 0
+    padding: 0 1rem 12px
 }
 .items-estudios{
     list-style: none;
     border-style: none;
     border-radius: 15px;
-    background-color: #f3fbe9;
+    background-color: #A5D6A7;
     align-content: center;
     width: 169px;
     height: 92px;
@@ -279,7 +342,7 @@ text-align: center;
   flex: 0 0 auto;
   margin: 0;
   padding: 1.5rem 1.75rem 1rem;
-  background: #00548F;
+  background: #2E7D32;
   font-family: 'Playfair Display', serif;
   font-size: 20px;
   font-weight: 700;
@@ -305,6 +368,7 @@ text-align: center;
   overflow-y: auto;
   display: block;
   margin: 0;
+  background-color: #fafaf3;
 }
 /* Botón Cerrar: mismo azul de los botones de servicios */
 #modal-info1 #modal-close{
@@ -323,13 +387,52 @@ text-align: center;
   cursor: pointer;
   transition: background-color .2s, color .2s;
 }
+ #modal-mensaje{
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0 1.75rem 1.25rem;
+  min-height: 44px;
+  padding: .6rem 1.6rem;
+  border: 2px solid #00529b;
+  border-radius: 10px;
+  background: transparent;
+  color: #00529b;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
 #modal-info1 #modal-close:hover{
+  background: #00529b;
+  color: #fff;
+}
+  #modal-info1 #modal-mensaje:hover{
   background: #00529b;
   color: #fff;
 }
 #modal-info1 #modal-close:focus-visible{
   outline: 3px solid #72a138;
   outline-offset: 2px;
+}
+h3.subtitulo-estudios{
+    margin: 20px;
+    padding: 15px 12px 21px;
+    border-radius: 15px;
+    background: #2e7d32bd;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    height: 15px;
+    max-width: 25%;
+}
+
+#box-botton{
+  display: flex;
+  padding: 17px 0 0;
+  justify-content: space-between;
 }
 /*Titutlos h2*/
 .text-main{
