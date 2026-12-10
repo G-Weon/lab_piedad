@@ -857,6 +857,49 @@ object-fit: cover;
     margin-bottom: 0;
   }
 
+  /* modal de estudios*/
+
+  /* Cuadrícula de estudios en 2 columnas adaptables */
+  .bloques-estudios {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0.75rem;
+  }
+
+  .items-estudios {
+    width: 100%; /* Quita los 169px fijos */
+    height: 85px;
+    font-size: 14px;
+  }
+
+  /* Subtítulo de estudios extra (ej. Ultrasonido Especial) */
+  h3.subtitulo-estudios {
+    max-width: fit-content; /* Quita el 25% que aplastaba el texto */
+    height: auto;
+    margin: 12px;
+    padding: 10px 14px;
+    font-size: 17px;
+  }
+
+  /* Textos y botones internos del modal */
+  #modal-info1 h2 {
+    padding: 1rem 1.25rem;
+    font-size: 18px;
+  }
+
+  #modal-info1 p {
+    padding: 0.85rem 1.25rem;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  #modal-info1 #modal-close,
+  #modal-mensaje {
+    margin: 0 1rem 1rem;
+    font-size: 18px;
+    padding: 0.5rem 1.2rem;
+  }
+
   /* Mapa */
   #mapa {
     width: 100%;
@@ -900,3 +943,13 @@ object-fit: cover;
         max-width: 90%;
         height: 380px;
     }
+
+      /* Apila las columnas del footer en celular */
+  #f-footer,
+  #c-footer,
+  .footer #e-footer {
+    display: block;
+    width: 100%;
+    margin: 0 0 20px 0;
+    box-sizing: border-box;
+  }
