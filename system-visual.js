@@ -1,7 +1,7 @@
 //Variables 
 const modal = document.getElementById("modal-info1");
 const titulo = document.getElementById("modal-title");
-const descripcion = document.getElementById("modal-description");
+const contenedorDescripcion = document.getElementById("modal-description"); 
 const botonCerrar = document.getElementById("modal-close");
 const botonEspecialidad = document.getElementById("botonUltra");
 const botonEspecialidadRX= document.getElementById("botonRX");
@@ -31,49 +31,118 @@ window.addEventListener('load', ajustarMargen);
 const especialidades = {
     ultrasonido:{
         nombre: "Ultrasonido",
-        descripcion: "El ultrasonido (o ecografía) es un estudio de diagnóstico médico no invasivo y seguro que utiliza ondas sonoras de alta frecuencia (en tiempo real) para crear imágenes del interior del cuerpo, sin emplear radiación ionizante."
+        estudios: [
+            "Tejidos blandos",
+            "Cuello",
+            "Tiroides",
+            "Mamario",
+            "Hígado y vesícula biliar",
+            "Páncreas",
+            "Bazo",
+            "Renal",
+            "Apéndice",
+            "Vesical pre y postmiccional",
+            "Pélvico (útero y ovarios)",
+            "Prostático (Vesicoprostático con medición de orina residual)",
+            "Abdomen superior",
+            "Abdomen inferior",
+            "Abdomen completo"
+        ]
     },
     rayosX:{
         nombre: "Rayos X",
-        descripcion: "Una radiografía o estudio de rayos X es una prueba médica rápida e indolora que utiliza una pequeña dosis de radiación ionizante para generar imágenes en blanco, negro y grises del interior del cuerpo."
+        estudios:[
+            "Cráneo", 
+            "Senos para nasales",
+            "Perfilograma",
+            "Columna cervical",
+            "Columna dorsal",
+            "Columna lumbar",
+            "Sacrococcígea",
+            "Tele de tórax", 
+            "Tórax óseo", 
+            "Brazo",
+            "Antebrazo",
+            "Codo",
+            "Mano",
+            "Muñeca", 
+            "Pelvis",
+            "Cadera",
+            "Rodilla",
+            "Tobillo",
+            "Pie",
+            "Radiometría de miembros pélvicos",
+        ]
     },
     electro: {
         nombre: "Electrocardiograma",
-        descripcion: "Un electrocardiograma (ECG o EKG) es un estudio médico rápido, indoloro y no invasivo que registra la actividad eléctrica del corazón."
+        estudios:[
+            "Electrocardiograma",
+        ]
     },
         estLab:{
         nombre: "Estudios de laboratorio",
-        descripcion: "Contamos con una amplia variedad de estudios de laboratorio:"
+    estudios:[
+            "Urocultivo",
+            "Cultivo faríngeo",
+            "Coprocultivo",
+            "Cultivo vaginal",
+            "Espermocultivo",
+        ]
     },
      papa:{
         nombre: "Papanicolaou",
-        descripcion: "El Papanicolaou (también conocido como citología vaginal o cervical) es un examen médico rápido y sencillo que consiste en recolectar células del cuello uterino para examinarlas bajo el microscopio."
+        estudios:[
+            "Papanicolaou",
+        ]
     },
         den:{
         nombre: "Densitometría",
-        descripcion: "La densitometría ósea (conocida también como DEXA o DXA, por sus siglas en inglés Dual-Energy X-ray Absorptiometry) es una prueba médica de diagnóstico por imagen que mide la cantidad de calcio y otros minerales presentes en los huesos (la densidad mineral ósea)."
+        estudios:[
+            "Densitometría",
+        ]
     },
         colpo:{
         nombre: "Colposcopia",
-        descripcion: "Una colposcopia es un procedimiento médico ginecológico que permite examinar de cerca el cuello uterino, la vagina y la vulva utilizando un instrumento con luz y lentes de aumento llamado colposcopio"
+        estudios:[
+            "Densitometría",
+        ]
     },
         espi:{
         nombre: "Espirometría",
-        descripcion: "La espirometría es una prueba médica no invasiva y rápida que mide el volumen y la velocidad del flujo de aire que entra y sale de los pulmones"
+        estudios:[
+            "Densitometría",
+        ]
     },
         endo:{
         nombre: "Endoscopia/Colonoscopia",
-        descripcion: "La endoscopia alta y la colonoscopia son procedimientos médicos ambulatorios que utilizan tubos delgados y flexibles con cámaras (endoscopios) para visualizar el interior del aparato digestivo. Se realizan bajo sedación para evitar molestias, permitiendo tanto diagnosticar enfermedades como extirpar lesiones en una sola sesión."
+        estudios:[
+            "Densitometría",
+        ]
     },
         zombi:{
         nombre: "PCR COVID-19",
-        descripcion: "La prueba PCR multiplex (RT-qPCR) para COVID-19 e Influenza (A y B) es un estudio de diagnóstico molecular que detecta y diferencia de forma simultánea el material genético (ARN) del virus SARS-CoV-2 y de los virus de la influenza A y B a partir de una única toma de muestra."
+        estudios:[
+            "Densitometría",
+        ]
     }
 }
 //(clave) es el parametro que se le ingresa, en este caso el nombre de la variable de la especialidad
 function abrirModal(clave) {
-    titulo.textContent = especialidades[clave].nombre;
-    descripcion.textContent = especialidades[clave].descripcion;
+    const info = especialidades[clave];
+    titulo.textContent =info.nombre;
+        contenedorDescripcion.innerHTML = "";
+        const ul = document.createElement("ul");
+            ul.classList.add("bloques-estudios");
+
+        
+        info.estudios.forEach(element => {
+            const li = document.createElement("li");
+            li.classList.add("items-estudios");
+            li.textContent = element;
+                ul.appendChild(li);    
+        });
+        contenedorDescripcion.appendChild(ul);
     modal.showModal();
 }
 botonEspecialidad.addEventListener("click", () => {
@@ -140,25 +209,25 @@ breakpoints: {
 
     // Celulares pequeños
     0: {
-        slidesPerView: 1.1,
+        slidesPerView: 1,
         spaceBetween: 10,
     },
 
     // Celulares grandes y tablets pequeñas
     480: {
-        slidesPerView: 1.2,
+        slidesPerView: 1,
         spaceBetween: 15,
     },
 
     // Tablets
     768: {
-        slidesPerView: 1.3,
+        slidesPerView: 1,
         spaceBetween: 20,
     },
 
     // Computadoras
     1024: {
-        slidesPerView: 1.3,
+        slidesPerView: 1,
         spaceBetween: 20,
     }
 

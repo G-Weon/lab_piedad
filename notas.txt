@@ -1,0 +1,4 @@
+almacenamiento de usuarios para agregar datos en la solicitud de consultas, posteriorio almacenamiento de datos para entrega de resultados 
+
+validar el post
+
