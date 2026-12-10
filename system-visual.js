@@ -196,8 +196,8 @@ function abrirModal(clave) {
         li.classList.add("items-estudios");
 
         li.addEventListener("click", () => {
-        enviarWhatsApp(`Hola, quiero más información sobre ${element.nombre}`);
-        modal.close();
+            enviarWhatsApp(`Hola, quiero más información sobre ${info.nombre}: ${element.nombre}`);
+            modal.close();
         });
 
         const img = document.createElement("img");
@@ -233,7 +233,7 @@ function abrirModal(clave) {
             li.classList.add("items-estudios");
 
             li.addEventListener("click", () => {
-                enviarWhatsApp(`Hola, quiero más información sobre ${element.nombre}`);
+                enviarWhatsApp(`Hola, quiero más información sobre ${infoExtra.nombre}: ${element.nombre}`);
                 modal.close();
             });
 
